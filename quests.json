@@ -83,7 +83,7 @@
             "title": "Fatal Experiment",
             "slug": "fatal-experiment",
             "image": "fatal-experiment.png",
-            "imageBig": "fatal-experiment-big",
+            "imageBig": "fatal-experiment-big.jpg",
             "minPlayers": 5,
             "maxPlayers": 8,
             "difficulty": "Difficult",
@@ -96,7 +96,7 @@
             "slug": "metro-2033",
             "title": "Metro 2033",
             "image": "metro-2033.png",
-            "imageBig": "metro-2033-big",
+            "imageBig": "metro-2033-big.jpg",
             "minPlayers": 6,
             "maxPlayers": 8,
             "difficulty": "Medium",
@@ -118,5 +118,17 @@
             "description": "You discover an old attic filled with forgotten objects, mysterious photographs, and locked boxes. Every item seems to be connected to a story from the past. Somewhere among the dust and shadows is the key to the final mystery. Search carefully, solve the puzzles, and discover what has been hidden in the attic for so many years."
         }
     ],
-    "bookings": []
+    "bookings": [],
+    "orders": [
+        {
+            "id": "fbfaf96d-3474-4d75-a530-5aad64b7369f",
+            "questId": "q5",
+            "date": "2026-11-24",
+            "time": "19:19",
+            "name": "Nataliia Fomina",
+            "phone": "+447594912100",
+            "email": "",
+            "participants": 5
+        }
+    ]
 }
