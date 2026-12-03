@@ -22,7 +22,7 @@ export const questController = new Elysia({prefix: '/quests'})
 })
 
 .get('/id/:id', ({params: { id }, set }) => {
-    const quest = questService.getQuestById(id);
+    const quest = questService.getQuestById(Number(id));
 
     if (!quest) {
       set.status = 404;

@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Difficulty {
+  Easy
+  Medium
+  Difficult
+}
+
+model Quest {
+  id          Int        @id @default(autoincrement())
+  slug        String     @unique
+  title       String
+  image       String
+  imageBig    String
+  minPlayers  Int
+  maxPlayers  Int
+  difficulty  Difficulty
+  category    String
+  duration    Int
+  description String
+  orders      Order[]
+}
+
+model Order {
+  id           String   @id @default(uuid())
+  questId      Int
+  quest        Quest    @relation(fields: [questId], references: [id])
+  date         String
+  time         String
+  name         String
+  phone        String
+  email        String
+  participants Int
+  createdAt    DateTime @default(now())
+}

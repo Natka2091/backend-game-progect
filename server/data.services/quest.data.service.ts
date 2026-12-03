@@ -1,23 +1,22 @@
-import { db } from '../db/database';
-import { Quest } from '../db/initial-quests';
+import { prisma } from '../db/database.js';
+import { Quest } from '../db/initial-quests.js';
 
 export const questDataService = {
-
-  getAllQuests(): Quest[] {
-    return db.get('quests') || [];
+  async getAllQuests(): Promise<Quest[]> {
+    return prisma.quest.findMany({
+      orderBy: { id: 'asc' },
+    });
   },
 
-  getQuestById(id: number): Quest | undefined {
-    const quests = this.getAllQuests();
-    return quests.find((quest) => quest.id === id);
+  async getQuestById(id: number): Promise<Quest | null> {
+    return prisma.quest.findUnique({
+      where: { id },
+    });
   },
 
-  getQuestBySlug(slug: string): Quest | undefined {
-    const quests = this.getAllQuests();
-    return quests.find((quest) => quest.slug === slug);
+  async getQuestBySlug(slug: string): Promise<Quest | null> {
+    return prisma.quest.findUnique({
+      where: { slug },
+    });
   },
-
-  saveAllQuests(quests: Quest[]): void {
-    db.set('quests', quests);
-  }
 };

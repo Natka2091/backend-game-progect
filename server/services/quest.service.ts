@@ -1,16 +1,16 @@
-import { questDataService } from "../data.services/quest.data.service";
-import { Quest } from "../db/initial-quests";
+import { questDataService } from "../data.services/quest.data.service.js";
+import { Quest } from "../db/initial-quests.js";
+
 export const questService = {
+  async getAllQuests(): Promise<Quest[]> {
+    return await questDataService.getAllQuests();
+  },
 
-    getAllQuests(): Quest[] {
-        return questDataService.getAllQuests();
-    },
+  async getQuestBySlug(slug: string): Promise<Quest | null> {
+    return (await questDataService.getQuestBySlug(slug)) ?? null;
+  },
 
-    getQuestBySlug(slug: string): Quest | null {
-       return questDataService.getQuestBySlug(slug) ?? null;
-    },
-
-    getQuestById(id: number): Quest | null {
-        return questDataService.getQuestById(id) ?? null;
-    }
+  async getQuestById(id: number): Promise<Quest | null> {
+    return (await questDataService.getQuestById(id)) ?? null;
+  }
 };
