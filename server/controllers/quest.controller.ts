@@ -3,12 +3,12 @@ import { questService } from '../services/quest.service';
 
 export const questController = new Elysia({prefix: '/quests'})
 
-.get('/', () => {
-    return questService.getAllQuests();
+.get('/', async () => {
+    return await questService.getAllQuests();
 })
 
-.get('/:slug', ({params: { slug }, set }) => {
-    const quest = questService.getQuestBySlug(slug);
+.get('/:slug', async ({params: { slug }, set }) => {
+    const quest = await questService.getQuestBySlug(slug);
 
     if (!quest) {
         set.status = 404;
@@ -21,8 +21,8 @@ export const questController = new Elysia({prefix: '/quests'})
         })
 })
 
-.get('/id/:id', ({params: { id }, set }) => {
-    const quest = questService.getQuestById(Number(id));
+.get('/id/:id', async ({params: { id }, set }) => {
+    const quest = await questService.getQuestById(Number(id));
 
     if (!quest) {
       set.status = 404;

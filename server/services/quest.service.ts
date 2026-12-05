@@ -1,5 +1,5 @@
 import { questDataService } from "../data.services/quest.data.service.js";
-import { Quest } from "../db/initial-quests.js";
+import type { Quest } from "../db/initial-quests.js";
 
 export const questService = {
   async getAllQuests(): Promise<Quest[]> {

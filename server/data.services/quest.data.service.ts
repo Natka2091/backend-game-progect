@@ -1,5 +1,5 @@
 import { prisma } from '../db/database.js';
-import { Quest } from '../db/initial-quests.js';
+import type { Quest } from '../db/initial-quests.js';
 
 export const questDataService = {
   async getAllQuests(): Promise<Quest[]> {

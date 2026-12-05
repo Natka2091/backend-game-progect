@@ -3,9 +3,9 @@ import { orderService } from '../services/order.service';
 
 export const orderController = new Elysia({prefix: '/order'})
 
-.post('/', ({body, set}) => {
+.post('/', async ({body, set}) => {
     try {
-        const result = orderService.createOrder(body);
+        const result = await orderService.createOrder(body);
 
         set.status = 201;
         return result;
